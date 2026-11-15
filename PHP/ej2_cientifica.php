@@ -5,8 +5,10 @@ if (isset($_POST['num1']) && isset($_POST['num2']))
     {
     $num1 = $_POST['num1'];
     $num2 = $_POST['num2'];
+    guardarLog("Calculadora Científica", "num1=$num1, num2=$num2");
 
-    try {
+    try 
+        {
         $calc = new CalculadoraCientifica($num1, $num2);
         echo "Suma: " . $calc->sumar() . "<br>";
         echo "Resta: " . $calc->restar() . "<br>";

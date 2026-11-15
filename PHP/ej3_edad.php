@@ -1,7 +1,10 @@
 <?php
+require_once __DIR__ . '/includes/calculadora.php';
+
 if (isset($_POST['edad'])) 
     {
     $edad = $_POST['edad'];
+    guardarLog("Cálculo de Edad", "edad=$edad");
 
     try 
         {
@@ -31,9 +34,9 @@ if (isset($_POST['edad']))
             {
             echo $excepcion->getMessage();
             }
-} 
+    } 
 else 
     {
-    echo "Faltan datos.";
+    echo "Introduce datos por favor.";
     }
 ?>
