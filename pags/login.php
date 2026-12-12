@@ -7,16 +7,15 @@ if (isset($_SESSION['usuario']))
     {
     header('Location: ../index.php');
     exit();
-    }
+}
 
 $error = "";
-if ($_SERVER['REQUEST_METHOD'] === 'POST') 
-    {
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $usuario = trim($_POST['usuario']);
     $password = trim($_POST['password']);
 
-    if (empty($usuario) || empty($password)) 
-        {
+    if (empty($usuario) || empty($password)) {
         $error = "Por favor, rellena todos los campos.";
         } 
     else {
@@ -46,19 +45,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
         }
     }
 ?>
+
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <title>Iniciar Sesión</title>
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/custom.css">
 </head>
-<body class="bg-dark d-flex justify-content-center align-items-center" style="height: 100vh;">
-    <div class="card bg-black border-secondary card-glow" style="width: 350px;">
+<body class="bg-dark text-light d-flex justify-content-center align-items-center vh-100">
+    <div class="card bg-black border-secondary" style="width: 400px;">
         <div class="card-body p-4">
             <h3 class="text-center mb-4">Iniciar Sesión</h3>
-            
+
             <?php if ($error != ""): ?>
                 <div class="alert alert-danger py-2"><?= htmlspecialchars($error) ?></div>
             <?php endif; ?>
@@ -72,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
                     <label class="form-label">Contraseña:</label>
                     <input type="password" name="password" class="form-control" required>
                 </div>
-                <button type="submit" class="btn btn-primary w-100 btn-anim mb-3">Entrar</button>
+                <button type="submit" class="btn btn-primary w-100">Entrar</button>
             </form>
             
             <a href="../index.php" class="btn btn-outline-secondary w-100 btn-anim mb-3">Continuar como invitado</a>
