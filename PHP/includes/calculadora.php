@@ -46,4 +46,19 @@ class CalculadoraCientifica extends Calculadora
         return sqrt($this->num1);
         }
     }
+    // Logs
+function guardarLog($accion, $datos) 
+{
+    // IP del usuario
+    $ip = $_SERVER['REMOTE_ADDR'];
+    
+    // fecha y hora
+    $fecha = date("Y-m-d H:i:s");
+    
+    // damos formato al mensaje
+    $mensaje = "[" . $fecha . "] Usuario (IP): " . $ip . " | Acción: " . $accion . " | Datos: " . $datos . PHP_EOL;
+    
+    // registro.log que se creará en la misma carpeta php FILE_APPEND
+    file_put_contents(__DIR__ . '/../registro.log', $mensaje, FILE_APPEND);
+}
 ?>
