@@ -16,26 +16,12 @@ $esAdmin = $estaLogueado && ($_SESSION['usuario'] === 'admin' || $_SESSION['usua
 </head>
 <body class="bg-dark">
     
-    <!-- ================= NAVBAR ================= -->
-    <nav class="navbar navbar-expand-lg bg-black border-bottom border-secondary mb-5">
-        <div class="container">
-            <a class="navbar-brand text-white fw-bold" href="index.php">Ejercicios IAW (App05)</a>
-            
-            <div class="navbar-nav ms-auto text-light align-items-center">
-                <?php if ($estaLogueado): ?>
-                    <a class="btn btn-outline-danger btn-sm btn-anim me-3" href="PHP/logout.php">Cerrar Sesión</a>
-                    <span>👤 Bienvenido, <strong><?= htmlspecialchars($_SESSION['usuario']) ?></strong></span>
-                <?php else: ?>
-                    <span class="me-3">👤 Invitado</span>
-                    <a class="btn btn-outline-primary btn-sm btn-anim" href="pags/login.php">Ir al Login</a>
-                <?php endif; ?>
-            </div>
-        </div>
-    </nav>
+    <!-- NAVBAR -->
+    <?php include __DIR__ . '/PHP/includes/header.php'; ?>
 
-    <!-- ================= CONTENIDO PRINCIPAL ================= -->
-    <div class="container">
-        <h1 class="text-center mb-4">Ejercicios de Programación Orientada a Objetos y Excepciones</h1>
+    <!-- CONTENIDO -->
+    <div class="container mt-4">
+        <h1 class="text-center mb-4 text-light">Ejercicios de Programación Orientada a Objetos y Excepciones</h1>
 
         <?php if (!$estaLogueado): ?>
             <div class="alert alert-secondary border-secondary text-center mb-5">
@@ -44,81 +30,101 @@ $esAdmin = $estaLogueado && ($_SESSION['usuario'] === 'admin' || $_SESSION['usua
         <?php endif; ?>
 
         <div class="row">
-            <!-- Tarjeta 1: Calculadora Básica -->
+            <!-- Tarjeta 1 -->
             <div class="col-md-6 mb-4">
-                <div class="card h-100 border-primary card-glow card-glow-border-primary">
+                <div class="card h-100 border-info card-hover">
                     <div class="card-body">
                         <h5 class="card-title">1. Calculadora Básica</h5>
                         <p class="card-text text-secondary">Operaciones básicas usando Clases.</p>
-                        <a href="pags/calculadora_basica.php" class="btn btn-outline-light btn-anim btn-hover-primary">Entrar</a>
+                        <a href="pags/calculadora_basica.php" class="btn btn-outline-info btn-hover-info">Entrar</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Tarjeta 2: Calculadora Científica -->
+            <!-- Tarjeta 2 -->
             <div class="col-md-6 mb-4">
-                <div class="card h-100 border-warning card-glow card-glow-border-warning">
+                <div class="card h-100 border-warning card-hover">
                     <div class="card-body">
                         <h5 class="card-title">2. Calculadora Científica</h5>
                         <p class="card-text text-secondary">Herencia de clases y raíces.</p>
-                        <a href="pags/calculadora_cientifica.php" class="btn btn-outline-light btn-anim btn-hover-warning">Entrar</a>
+                        <a href="pags/calculadora_cientifica.php" class="btn btn-outline-warning btn-hover-warning">Entrar</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Tarjeta 3: Mayoría de Edad -->
+            <!-- Tarjeta 3 -->
             <div class="col-md-6 mb-4">
-                <div class="card h-100 border-info card-glow card-glow-border-info">
+                <div class="card h-100 border-primary card-hover">
                     <div class="card-body">
                         <h5 class="card-title">3. Mayoría de Edad</h5>
                         <p class="card-text text-secondary">Comprobación con formularios POST.</p>
-                        <a href="pags/mayoria_edad.php" class="btn btn-outline-light btn-anim btn-hover-info">Entrar</a>
+                        <a href="pags/mayoria_edad.php" class="btn btn-outline-primary btn-hover-primary">Entrar</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Tarjeta 4: Números Asc/Desc -->
+            <!-- Tarjeta 4 -->
             <div class="col-md-6 mb-4">
-                <div class="card h-100 card-glow card-glow-border-orange" style="border-color: #fd7e14;">
+                <div class="card h-100 card-hover" style="border-color: #fd7e14;">
                     <div class="card-body">
                         <h5 class="card-title">4. Números Asc/Desc</h5>
                         <p class="card-text text-secondary">Bucles aplicados a datos del usuario.</p>
-                        <a href="pags/numeros.php" class="btn btn-outline-light btn-anim btn-hover-orange">Entrar</a>
+                        <a href="pags/numeros.php" class="btn btn-outline-warning btn-hover-orange" style="border-color: #fd7e14; color: #fd7e14;">Entrar</a>
                     </div>
                 </div>
             </div>
 
-            <!-- Tarjeta 5: Cambio de Contraseña (Solo Logueados) -->
+            <!-- Tarjeta 5 -->
             <?php if ($estaLogueado): ?>
                 <div class="col-md-6 mb-4">
-                    <div class="card h-100 border-success card-glow card-glow-border-success">
+                    <div class="card h-100 card-hover" style="border-color: #084298;">
                         <div class="card-body">
                             <h5 class="card-title">5. Cambio de Contraseña</h5>
                             <p class="card-text text-secondary">Validación de contraseñas y sesiones.</p>
-                            <a href="pags/cambio_password.php" class="btn btn-outline-light btn-anim btn-hover-success">Entrar</a>
+                            <a href="pags/cambio_password.php" class="btn btn-outline-primary btn-hover-darkblue" style="border-color: #084298; color: #084298;">Entrar</a>
                         </div>
                     </div>
                 </div>
             <?php endif; ?>
 
-            <!-- CARDS 6 Y 7 SOLO VISIBLES PARA ADMIN -->
+            <!-- Tarjeta 8 -->
+            <?php if ($estaLogueado): ?>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 card-hover" style="border-color: #d35400;">
+                        <div class="card-body">
+                            <h5 class="card-title">Mi Perfil</h5>
+                            <p class="card-text text-secondary">Ver mis datos y gestionar mi cuenta.</p>
+                            <!-- SOLUCIÓN A PRUEBA DE BALAS: Sin clases de color, solo estilo y eventos -->
+                            <a href="pags/perfil.php" class="btn" 
+                               style="border: 1px solid #d35400; color: #d35400; background-color: transparent;" 
+                               onmouseover="this.style.backgroundColor='#d35400'; this.style.color='#000';" 
+                               onmouseout="this.style.backgroundColor='transparent'; this.style.color='#d35400';">
+                               Ver Perfil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <!-- Tarjeta 6 -->
             <?php if ($esAdmin): ?>
                 <div class="col-md-6 mb-4">
-                    <div class="card h-100 border-danger card-glow card-glow-border-danger">
+                    <div class="card h-100 border-danger card-hover">
                         <div class="card-body">
                             <h5 class="card-title">6. Logs del Sistema</h5>
                             <p class="card-text text-secondary">Consulta de registros (solo admin).</p>
-                            <a href="PHP/ver_log.php" class="btn btn-outline-danger btn-anim btn-hover-danger">Ver Logs</a>
+                            <a href="PHP/ver_log.php" class="btn btn-outline-danger btn-hover-danger">Ver Logs</a>
                         </div>
                     </div>
                 </div>
 
+                <!-- Tarjeta 7 -->
                 <div class="col-md-6 mb-4">
-                    <div class="card h-100 border-info card-glow card-glow-border-info">
+                    <div class="card h-100 border-danger card-hover">
                         <div class="card-body">
                             <h5 class="card-title">7. Gestión de Usuarios</h5>
                             <p class="card-text text-secondary">Administrar cuentas y roles de la BD.</p>
-                            <a href="pags/admin_usuarios.php" class="btn btn-outline-info btn-anim btn-hover-info">Gestionar</a>
+                            <a href="pags/admin_usuarios.php" class="btn btn-outline-danger btn-hover-danger">Gestionar</a>
                         </div>
                     </div>
                 </div>
@@ -126,10 +132,5 @@ $esAdmin = $estaLogueado && ($_SESSION['usuario'] === 'admin' || $_SESSION['usua
 
         </div>
     </div>
-
-    <!-- ================= FOOTER ================= -->
-    <footer class="text-center text-secondary py-3 mt-5">
-        <small>App05 - Programación Orientada a Objetos y MariaDB</small>
-    </footer>
 </body>
 </html>

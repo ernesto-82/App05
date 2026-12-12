@@ -62,39 +62,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="../assets/css/custom.css">
 </head>
-<body class="bg-dark d-flex justify-content-center align-items-center" style="min-height: 100vh;">
-    <div class="card bg-black border-secondary card-glow" style="width: 400px;">
-        <div class="card-body p-4">
-            <h3 class="text-center mb-4">Crear Cuenta</h3>
-            
-            <?php if ($error != ""): ?>
-                <div class="alert alert-danger py-2"><?= htmlspecialchars($error) ?></div>
-            <?php endif; ?>
-            
-            <?php if ($exito != ""): ?>
-                <div class="alert alert-success py-2"><?= htmlspecialchars($exito) ?></div>
-            <?php endif; ?>
+<body class="bg-dark">
+    
+    <!-- AÑADIDO EL HEADER PARA QUE SE VEA EL MENÚ -->
+    <?php include __DIR__ . '/../PHP/includes/header.php'; ?>
 
-            <form action="" method="POST">
-                <div class="mb-3">
-                    <label class="form-label">Nombre de Usuario:</label>
-                    <input type="text" name="usuario" class="form-control" required>
+    <!-- Contenedor para centrar la tarjeta -->
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+        <div class="card bg-black border-secondary card-glow" style="width: 400px;">
+            <div class="card-body p-4">
+                <h3 class="text-center mb-4">Crear Cuenta</h3>
+                
+                <?php if ($error != ""): ?>
+                    <div class="alert alert-danger py-2"><?= htmlspecialchars($error) ?></div>
+                <?php endif; ?>
+                
+                <?php if ($exito != ""): ?>
+                    <div class="alert alert-success py-2"><?= htmlspecialchars($exito) ?></div>
+                <?php endif; ?>
+
+                <form action="" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Nombre de Usuario:</label>
+                        <input type="text" name="usuario" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Contraseña:</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Repetir Contraseña:</label>
+                        <input type="password" name="confirmar" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 btn-anim mb-3">Registrarse</button>
+                </form>
+                
+                <hr class="border-secondary">
+                <div class="text-center">
+                    <span class="text-secondary">¿Ya tienes cuenta?</span> 
+                    <a href="login.php" class="text-info text-decoration-none">Inicia sesión aquí</a>
                 </div>
-                <div class="mb-3">
-                    <label class="form-label">Contraseña:</label>
-                    <input type="password" name="password" class="form-control" required>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Repetir Contraseña:</label>
-                    <input type="password" name="confirmar" class="form-control" required>
-                </div>
-                <button type="submit" class="btn btn-success w-100 btn-anim mb-3">Registrarse</button>
-            </form>
-            
-            <hr class="border-secondary">
-            <div class="text-center">
-                <span class="text-secondary">¿Ya tienes cuenta?</span> 
-                <a href="login.php" class="text-info text-decoration-none">Inicia sesión aquí</a>
             </div>
         </div>
     </div>

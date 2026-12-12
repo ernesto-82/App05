@@ -1,66 +1,57 @@
 <?php
 session_start();
-require_once __DIR__ . '/../PHP/includes/logger.php';
+require_once __DIR__ . '/../PHP/includes/db.php';
 
-// LO ENVIAMOS AL LOGIN SI NO TIENE SESION INICIADA
-if (!isset($_SESSION['usuario'])) 
-    {
-    header('Location: ../pags/login.php');
+// Si no está logueado, lo echamos al login
+if (!isset($_SESSION['usuario'])) {
+    header('Location: login.php');
     exit();
-    }
+}
 
 $mensaje = "";
-$tipo = "";
+$tipo_mensaje = "info";
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') 
-    {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $actual = trim($_POST['actual']);
     $nueva = trim($_POST['nueva']);
-    
-    $rutaUsuarios = __DIR__ . '/../usuarios.txt';
-    $usuarios = file($rutaUsuarios, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-    
-    $nuevasLineas = [];
-    $cambioExitoso = false;
-    $passActualCorrecta = false;
+    $confirmar = trim($_POST['confirmar']);
 
-    foreach ($usuarios as $linea) 
-        {
-        list($userFile, $passFile) = explode(':', $linea);
-        
-        // SI TIENE SESION INICIADA, SOLO PUEDE CAMBIAR SU CONTRASEÑA
-        if ($userFile === $_SESSION['usuario']) 
-            {
-            if ($passFile === $actual) 
-                {
-                $passActualCorrecta = true;
-                // ALMACENAMOS LA NUEVA CONTRASEÑA
-                $nuevasLineas[] = $userFile . ':' . $nueva;
-                $cambioExitoso = true;
-            } 
-            else {
-                $nuevasLineas[] = $linea; // DEJAMOS LA LINEA IGUAL
+    if (empty($actual) || empty($nueva) || empty($confirmar)) {
+        $mensaje = "Por favor, rellena todos los campos.";
+        $tipo_mensaje = "danger";
+    } elseif ($nueva !== $confirmar) {
+        $mensaje = "Error: Las nuevas contraseñas no coinciden.";
+        $tipo_mensaje = "danger";
+    } elseif (strlen($nueva) < 4) {
+        $mensaje = "Error: La nueva contraseña debe tener al menos 4 caracteres.";
+        $tipo_mensaje = "danger";
+    } else {
+        try {
+            // 1. Buscamos al usuario en la BD para verificar su contraseña actual
+            $stmt = $pdo->prepare("SELECT password FROM usuarios WHERE nombre = :nombre");
+            $stmt->execute(['nombre' => $_SESSION['usuario']]);
+            $userDB = $stmt->fetch();
+
+            if ($userDB && password_verify($actual, $userDB['password'])) {
+                // 2. Si la contraseña actual es correcta, encriptamos la nueva
+                $nuevo_hash = password_hash($nueva, PASSWORD_DEFAULT);
+                
+                // 3. Actualizamos la contraseña en la BD
+                $stmt = $pdo->prepare("UPDATE usuarios SET password = :password WHERE nombre = :nombre");
+                $stmt->execute(['password' => $nuevo_hash, 'nombre' => $_SESSION['usuario']]);
+                
+                $mensaje = "¡Contraseña actualizada correctamente!";
+                $tipo_mensaje = "success";
+            } else {
+                $mensaje = "Error: La contraseña actual es incorrecta.";
+                $tipo_mensaje = "danger";
             }
-            } 
-        else {
-            $nuevasLineas[] = $linea; // GUARDAMOS LOS DEMAS USUAIRIOS IGUAL
-            }
+        } catch (PDOException $e) {
+            $mensaje = "Error del servidor: " . $e->getMessage();
+            $tipo_mensaje = "danger";
         }
-
-    if ($cambioExitoso) 
-        {
-        // NUEVO ARCHIVO CON LA CONTRASEÑA ACTUALIZADA
-        file_put_contents($rutaUsuarios, implode(PHP_EOL, $nuevasLineas) . PHP_EOL);
-        $mensaje = "Contraseña actualizada correctamente.";
-        $tipo = "success";
-        registrar_log_txt("Cambio de contraseña exitoso", $_SESSION['usuario']);
-        } 
-        elseif (!$passActualCorrecta) 
-            {
-            $mensaje = "La contraseña actual es incorrecta.";
-            $tipo = "danger";
-            }
     }
+}
 ?>
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="dark">
@@ -70,29 +61,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="../assets/css/custom.css">
 </head>
-<body class="bg-gradient-success">
+<body class="bg-dark">
     <?php include __DIR__ . '/../PHP/includes/header.php'; ?>
 
-    <div class="container mt-4">
-        <h1 class="text-center mb-4">5. Cambio de Contraseña</h1>
-        
-        <?php if ($mensaje != ""): ?>
-            <div class="alert alert-<?= $tipo ?> shadow-sm text-center"><?= $mensaje ?></div>
-        <?php endif; ?>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                
+                <h1 class="text-center mb-4">Cambio de Contraseña</h1>
+                
+                <?php if ($mensaje != ""): ?>
+                    <div class="alert alert-<?= $tipo_mensaje ?> shadow-sm text-center">
+                        <?= htmlspecialchars($mensaje) ?>
+                    </div>
+                <?php endif; ?>
 
-        <div class="card bg-black border-success card-glow card-glow-border-success mt-4 mx-auto" style="max-width: 500px;">
-            <div class="card-body">
-                <form method="POST" action="">
-                    <div class="mb-3">
-                        <label class="form-label">Contraseña Actual:</label>
-                        <input type="password" name="actual" class="form-control" required>
+                <!-- Ventana con borde azul oscuro sutil y fondo negro -->
+                <div class="card bg-black" style="border: 1px solid rgba(8, 66, 152, 0.6); border-radius: 10px;">
+                    <div class="card-body p-4">
+                        <form method="POST" action="">
+                            <div class="mb-3">
+                                <label class="form-label">Contraseña Actual:</label>
+                                <input type="password" name="actual" class="form-control" required>
+                            </div>
+                            
+                            <hr class="border-secondary my-4">
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Nueva Contraseña:</label>
+                                <input type="password" name="nueva" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Repetir Nueva Contraseña:</label>
+                                <input type="password" name="confirmar" class="form-control" required>
+                            </div>
+
+                            <!-- Botón con el fondo azul, texto blanco y tamaño correcto -->
+                            <button type="submit" class="btn w-100 mt-3 p-3 fs-5 btn-hover-custom-darkblue" style="background-color: #084298; color: #fff; border: 1px solid #084298;">Actualizar Contraseña</button>
+                        </form>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Nueva Contraseña:</label>
-                        <input type="password" name="nueva" class="form-control" required>
-                    </div>
-                    <button type="submit" class="btn btn-outline-light w-100 btn-anim btn-hover-success">Cambiar Contraseña</button>
-                </form>
+                </div>
+
             </div>
         </div>
     </div>

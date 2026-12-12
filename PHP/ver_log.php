@@ -33,7 +33,7 @@ if (!isset($_SESSION['usuario']) || $_SESSION['usuario'] !== 'admin')
                 <a class="nav-link nav-link-glow nav-link-orange" href="../pags/numeros.php">4. Números</a>
                 <a class="nav-link nav-link-glow nav-link-success" href="../pags/cambio_password.php">5. Contraseña</a>
             </div>
-            <?php include(__DIR__ . "/includes/hearder.php"); ?>
+            <?php include(__DIR__ . "/includes/header.php"); ?>
         </div>
     </nav>
 
